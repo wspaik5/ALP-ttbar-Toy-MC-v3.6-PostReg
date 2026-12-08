@@ -1,0 +1,16 @@
+ID,Tier,Description,Criterion,Value,Status
+G0,Gate,Reproduction of the published v3.5 per-seed rows (seeds 50-99),,,PASS
+G1,Gate,Structural checks (seeds 100-149),,,PASS
+G2,Gate,Ceiling criterion for the two-stage optima,,,PASS
+C1,Core,"Two-stage cost at eps* = 0.98 is below 0.5% (M, x = 0)",mean rho(0.98) < 1.005,0.999983374,CONFIRMED
+C2,Core,"eps* = 0.98 sends under half of the conversions to the full fit (M, x = 0)",mean f_fit(0.98) < 0.50,0.3381320061,CONFIRMED
+C3,Core,"Two-stage cost at eps* = 0.97 is below 1% (M, x = 0)",mean rho(0.97) < 1.01,1.0000963454,CONFIRMED
+C4,Core,"eps* = 0.97 sends under 30% of the conversions to the full fit (M, x = 0)",mean f_fit(0.97) < 0.30,0.1089018485,CONFIRMED
+S1,Secondary,"The v3.5 C3 refutation replicates on new seeds (M, x = 0)",mean rho(0.95) > 1.01,1.0136147204,CONFIRMED
+S2,Secondary,"The v3.5 C2 result replicates on new seeds (M, x = 0)",mean f_fit(0.95) < 0.25,0.0290859725,CONFIRMED
+S3,Secondary,"Cost rises monotonically as eps* falls (M, x = 0)",mean rho(0.98) < mean rho(0.97) < mean rho(0.95),"[0.999983374, 1.0000963454, 1.0136147204]",CONFIRMED
+S4,Secondary,"Most lost signal lies inside a band, eps* = 0.95 (M, x = 0)",pooled in-band share of lost signal > 0.5,0.4028314894,REFUTED
+S5,Secondary,"Most lost signal lies inside a band, eps* = 0.97 (M, x = 0)",pooled in-band share of lost signal > 0.5,0.754248366,CONFIRMED
+D1,Diagnostic,The cost at eps* = 0.95 falls under the overlay (M),"mean rho(0.95, x = 400) < mean rho(0.95, x = 0)","[1.007260864, 1.0136147204]",CONFIRMED
+D2,Diagnostic,"eps* = 0.99 costs almost nothing (M, x = 0)",mean rho(0.99) < 1.001,1.0000071033,CONFIRMED
+OVERALL,,Overall verdict,,,SUPPORTED
